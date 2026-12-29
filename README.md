@@ -2,9 +2,21 @@
 
 # 企业 AI 应用开发 · Applied AI Engineering
 
-我关注 AI 如何参与企业运营，尤其是商品内容生产、知识检索和业务审批。这里的六个独立原型都能在浏览器里试用。下载仓库，解压后打开 `index.html` 即可。
+我从电商运营场景出发，研究如何让 AI 完成可审核的任务。业务人员定义目标和验收规则，工程实现负责执行、留痕和失败恢复。
 
-**想先看一个？** 试试商品讲解台的 B02。两条商品记录的容量不一致，主播应该说什么？
+## 三个可复现的工程案例
+
+| 业务问题 | 工程实现 | 验证证据 |
+| --- | --- | --- |
+| [报修与运营纪要能共用一套审批吗？](https://github.com/llixinhao3-source/enterprise-ai-agent) | 配置分离 · MCP · 独立进程 · FastAPI | [跨入口审批和重复提交测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_handoff.py) |
+| [相似的资料能直接作为答案吗？](https://github.com/llixinhao3-source/enterprise-rag-eval) | BGE · SQLite 向量检索 · BM25 · 拒答策略 | [新题实测，含误拒样例](https://github.com/llixinhao3-source/enterprise-rag-eval/blob/main/holdout-results.json) |
+| [校正偏色后，商品边缘是否改善？](https://github.com/llixinhao3-source/jewelry-ai-retouch) | 微型条件扩散 · LoRA · ComfyUI | [合成图训练对照](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/diffusion-results.json) · [服务验证](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/service-results.json) |
+
+以上项目使用公开或模拟数据，复现步骤见各仓库 README。实验结果只描述列出的测试条件。
+
+## 六个浏览器体验版
+
+下载仓库，解压后打开 `index.html` 体验基础交互。完整 Python 服务和训练需要单独运行。
 
 | 项目 | 可以亲手验证的问题 | 核心实现 |
 | --- | --- | --- |
