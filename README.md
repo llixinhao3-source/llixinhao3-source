@@ -4,6 +4,14 @@
 
 我从电商运营场景出发，研究如何让 AI 完成可审核的任务。业务人员定义目标和验收规则，工程实现负责执行、留痕和失败恢复。
 
+## 主项目 · 新品上架审核台
+
+[![五款模拟商品的审核结果](https://raw.githubusercontent.com/llixinhao3-source/enterprise-ai-agent/main/launch/scorecard.svg)](https://github.com/llixinhao3-source/enterprise-ai-agent)
+
+**如果商品资料互相矛盾，AI 还应该生成标题吗？** 我把五款模拟商品接入检索、图像校正和审批流程。试试 OR-102，看看系统为什么在调用图片模型前就停下。
+
+[项目与运行说明](https://github.com/llixinhao3-source/enterprise-ai-agent) · [交互回放，另存为 HTML](https://raw.githubusercontent.com/llixinhao3-source/enterprise-ai-agent/main/launch/demo.html) · [逐件记录](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/launch/replay.json) · [并发与权限测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/launch/checks.py)
+
 ## 三个可复现的工程案例
 
 | 业务问题 | 工程实现 | 验证证据 |
