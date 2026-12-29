@@ -1,46 +1,52 @@
-![Enterprise AI](https://raw.githubusercontent.com/llixinhao3-source/llixinhao3-source/main/cover.svg)
+![Enterprise AI Engineer · Applications, Multimodal AI, Solutions](https://raw.githubusercontent.com/llixinhao3-source/llixinhao3-source/main/cover.svg)
 
-# 企业 AI 应用开发 · Applied AI Engineering
+# 企业级 AI 应用工程师
 
-我做企业 AI 应用开发，重点是任务执行、知识检索和视觉质量评测。设计系统时，我先明确业务上哪些操作需要审批、哪些答案必须有出处、什么情况下应该保留原图，再把这些要求写成可运行的测试。
+我开发企业工作流、知识检索和多模态应用。做产品时，我会先和业务人员明确三件事——**AI 可以做什么、依据从哪里来、什么时候必须交给人。**
 
-## [主项目 · 通用企业 AI 任务执行框架](https://github.com/llixinhao3-source/enterprise-ai-agent)
+我把这些判断写进业务配置和验收测试，让不同部门能复用同一套执行代码。
 
-设备报修、运营复盘、培训归档和运输异常共用一套审批流程。培训归档只需新增配置就能复用笔记工具。运输异常需要单独存储，我为它增加了[独立插件](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/business/logistics.py)。两种接入方式都沿用原有的审批和审计逻辑。
+| 方向 | 从这里开始 |
+| --- | --- |
+| **AI 应用开发** | [企业 Agent](https://github.com/llixinhao3-source/enterprise-ai-agent) · [RAG 知识检索](https://github.com/llixinhao3-source/enterprise-rag-eval) |
+| **多模态与 AIGC** | [视觉模型训练与评测](https://github.com/llixinhao3-source/jewelry-ai-retouch) · [视频工作台](https://github.com/llixinhao3-source/ai-video-studio) · [语音讲解台](https://github.com/llixinhao3-source/ai-live-commerce) |
+| **产品与解决方案** | [业务流程设计案例](https://github.com/llixinhao3-source/llixinhao3-source/blob/main/CASE-STUDY.md) · [业务应用生成器](https://github.com/llixinhao3-source/ai-software-builder) |
 
-[框架与快速启动](https://github.com/llixinhao3-source/enterprise-ai-agent) · [业务配置](https://github.com/llixinhao3-source/enterprise-ai-agent/tree/main/business) · [跨场景测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_scenarios.py)
+## 01　应用开发 · Agent 与知识检索
 
-## 三个可复现的工程案例
+**同一张审批单，两个员工同时点了批准，会执行几次？**  
+我把工具调用、审批和执行记录放进一套可复用的工作流。报修、培训和物流各自配置规则。在并发测试中，一个请求成功，另一个收到 409，业务记录只写一次。
 
-| 业务问题 | 工程实现 | 验证证据 |
-| --- | --- | --- |
-| [从 MCP 提交的任务能在 REST 审批吗？](https://github.com/llixinhao3-source/enterprise-ai-agent) | 配置分离 · MCP · 独立进程 · FastAPI | [跨入口审批和重复提交测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_handoff.py) |
-| [同一问题换部门或日期，应该引用哪份制度？](https://github.com/llixinhao3-source/enterprise-rag-eval) | BGE · SQLite 向量检索 · BM25 · 拒答策略 | [8 个模拟问题，BGE 从 3 题正确提高到 7 题](https://github.com/llixinhao3-source/enterprise-rag-eval/blob/main/scoped-results.json) |
-| [换到文档、零件和色卡，校正还有效吗？](https://github.com/llixinhao3-source/jewelry-ai-retouch) | 微型条件扩散 · LoRA · ComfyUI | [三组误差均上升，保留失败结果](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/transfer-results.json) · [服务验证](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/service-results.json) |
+[FastAPI 与 MCP 协作](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_handoff.py) · [并发审批与回滚测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_workflows.py) · [PostgreSQL 队列压测](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/queue-postgres.json)
 
-[行业案例 · 商品上架](https://github.com/llixinhao3-source/enterprise-ai-agent/tree/main/launch) 展示检索、图像处理与版本审批如何协作。
+**同一句“培训申请交给谁”，换个部门或日期，答案会变。**  
+我用 BGE、BM25 和 SQLite 向量检索做了对照。先限定部门与制度有效期，8 个模拟问题中，选对出处或正确拒答的数量从 3 个提高到 7 个。剩下那题问费用上限，系统却返回了一份只讲申请流程的文件。
 
-以上项目使用公开或模拟数据，复现步骤见各仓库 README。实验结果只描述列出的测试条件。
+[逐题对照](https://github.com/llixinhao3-source/enterprise-rag-eval/blob/main/scoped-results.json) · [检索与重排序代码](https://github.com/llixinhao3-source/enterprise-rag-eval/blob/main/rag.py)
 
-## 六个浏览器体验版
+## 02　多模态 AI · 图像、视频与语音
 
-下载仓库，解压后打开 `index.html` 体验基础交互。完整 Python 服务和训练需要单独运行。
+**图像校正模型什么时候应该停用？**  
+我用 PyTorch 训练微型条件扩散模型，再用 LoRA 做颜色校正。3 张独立合成测试图上，平均绝对误差从底模的 0.06187 降到 0.01365。换成文档、零件和色卡，三组平均误差都比原图高。对这些场景，我会保留原图。
 
-| 项目 | 可以亲手验证的问题 | 核心实现 |
-| --- | --- | --- |
-| [工单审核台](https://github.com/llixinhao3-source/enterprise-ai-agent) | 同一个请求批准两次会怎样？ | 审批状态与去重 |
-| [多场景语音讲解台](https://github.com/llixinhao3-source/ai-live-commerce) | 时间或地点有冲突，讲解会跳过吗？ | 字段核验与语音 |
-| [白底精修实验室](https://github.com/llixinhao3-source/jewelry-ai-retouch) | 如何避免把银色高光当成背景？ | 像素掩码与差异计数 |
-| [文档问答与评测](https://github.com/llixinhao3-source/enterprise-rag-eval) | 找不到资料时，问答系统会拒答吗？ | BM25 与来源引用 |
-| [短片工作台](https://github.com/llixinhao3-source/ai-video-studio) | 培训和展览模板的分镜时长如何变化？ | Canvas 与 MediaRecorder |
-| [业务表单生成器](https://github.com/llixinhao3-source/ai-software-builder) | 账本能记小数，签到能填半个人吗？ | 结构化字段与 HTML 模板 |
+[训练代码](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/diffusion.py) · [训练对照](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/diffusion-results.json) · [迁移失败样例](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/transfer-results.json) · [ComfyUI 工作流](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/diffusion-workflow.json)
 
-## 工程实践
+两个浏览器原型可以直接动手试。下载 ZIP，解压后打开 `index.html`。
 
-- **工具调用**　让模型提出候选操作，保留规则验证和人工审批。
-- **视觉评测**　用自制样本隔离变量，让画面变化可以复查。
-- **知识检索**　把原始出处和失败样例放在答案旁边。
+- **[短片工作台](https://github.com/llixinhao3-source/ai-video-studio)**　把员工培训模板换成展览预告，观察分镜数量和时长如何变化。使用 Canvas 和 MediaRecorder 合成静音短片。 [下载体验](https://github.com/llixinhao3-source/ai-video-studio/archive/refs/heads/main.zip)
+- **[语音讲解台](https://github.com/llixinhao3-source/ai-live-commerce)**　选择培训样例 T02。两个来源的时间有冲突，审核区保留原值，浏览器语音只播报确认过的信息。 [下载体验](https://github.com/llixinhao3-source/ai-live-commerce/archive/refs/heads/main.zip)
 
-Public demos use synthetic examples or public references. Each includes Node.js tests. Optional local inference is available for routing, document QA and app generation.
+## 03　产品与解决方案 · 从需求到验收
 
-[早期电商自动化探索](https://github.com/llixinhao3-source/-ecommerce-agent) · [AI 桌面交互](https://github.com/llixinhao3-source/claw-ga)
+**把哪一步放在前面，能避免一次无效的模型调用？**  
+我用 5 款模拟商品比较两种审核顺序。先检查标题，再处理图像，扩散模型调用从 2 次降到 1 次。两种流程都是 1 款待审、4 款暂停。这个实验验证了调整顺序的价值，实际节省金额还需要生产数据。
+
+[阅读方案与验收标准](https://github.com/llixinhao3-source/llixinhao3-source/blob/main/CASE-STUDY.md) · [交互演示与复现步骤](https://github.com/llixinhao3-source/enterprise-ai-agent/tree/main/launch) · [逐项执行记录](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/launch/comparison.json)
+
+**[业务应用生成器](https://github.com/llixinhao3-source/ai-software-builder)**　把一句需求变成可预览、可下载的 HTML 小应用。账本允许小数，库存允许负数，签到只接受正整数。网页使用关键词和模板，命令行可接本地模型选择字段。 [字段配置](https://github.com/llixinhao3-source/ai-software-builder/blob/main/business.js) · [下载体验](https://github.com/llixinhao3-source/ai-software-builder/archive/refs/heads/main.zip)
+
+---
+
+公开项目使用自制样本、模拟数据或公开资料。实验数字只适用于所列测试条件。
+
+[早期电商自动化探索](https://github.com/llixinhao3-source/-ecommerce-agent) · [桌面交互探索](https://github.com/llixinhao3-source/claw-ga)

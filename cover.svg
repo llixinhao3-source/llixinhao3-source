@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" width="1100" height="260"><rect width="1100" height="260" fill="#10151e" rx="18"/><g fill="#91f6c2" font-family="monospace" font-size="18" letter-spacing="3"><text x="52" y="62">LLIXINHAO3-SOURCE   /   PORTFOLIO</text><text x="48" y="151" font-family="sans-serif" font-size="68" letter-spacing="-2" font-weight="bold" fill="white">Enterprise AI</text><text x="52" y="213">APPLIED AI    +    WORKFLOWS</text></g><g stroke="#91f6c2" fill="none"><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(78 875 130)" opacity="0.25"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(87 875 130)" opacity="0.29"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(96 875 130)" opacity="0.33"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(105 875 130)" opacity="0.37"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(114 875 130)" opacity="0.41000000000000003"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(123 875 130)" opacity="0.45"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(132 875 130)" opacity="0.49"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(141 875 130)" opacity="0.53"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(150 875 130)" opacity="0.5700000000000001"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(159 875 130)" opacity="0.61"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(168 875 130)" opacity="0.65"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(177 875 130)" opacity="0.69"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(186 875 130)" opacity="0.73"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(195 875 130)" opacity="0.77"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(204 875 130)" opacity="0.81"/><ellipse cx="875" cy="130" rx="145" ry="54" transform="rotate(213 875 130)" opacity="0.85"/></g></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="1200" height="268" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise AI Engineer</title>
+<desc id="desc">Applications, multimodal AI and business solutions. Three paths meet in a layered system.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#091522"/><stop offset="1" stop-color="#142c43"/></linearGradient>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.15" fill="#5881a2" opacity=".5"/></pattern>
+  <path id="plane" d="M0 -53 124 0 0 53 -124 0Z"/>
+  <g id="layer" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <use xlink:href="#plane" fill="#112339" stroke-width="2.5"/>
+    <use xlink:href="#plane" fill="currentColor" fill-opacity=".12"/>
+    <path d="M-93 -13L31 40M-62 -26L62 26M-31 -40L93 13M-93 13L31 -40M-62 26L62 -26M-31 40L93 -13" opacity=".36"/>
+    <circle cx="-124" r="4" fill="currentColor"/><circle cx="124" r="4" fill="currentColor"/>
+  </g>
+</defs>
+<rect width="1200" height="268" rx="18" fill="url(#bg)"/>
+<rect x="730" width="458" height="268" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+  <g fill="#83e2cb"><rect x="53" y="45" width="9" height="15"/><rect x="66" y="41" width="9" height="19"/><rect x="79" y="36" width="9" height="24"/></g>
+  <text x="106" y="59" font-size="18" letter-spacing="3" fill="#a0dace">LLIXINHAO3-SOURCE</text>
+  <text x="49" y="148" font-size="58" font-weight="700" letter-spacing="-2" fill="#f3f8fe">Enterprise AI Engineer</text>
+  <text x="53" y="213" font-size="24" fill="#d3e3f4">Applications   /   Multimodal AI   /   Solutions</text>
+</g>
+<g fill="none" stroke-width="2">
+ <path stroke="#f5b767" d="M751 210H795L824 181H846M1094 181H1142V216H1170"/>
+ <path stroke="#92aaff" d="M751 134H1170"/>
+ <path stroke="#70ebd2" d="M751 57H795L824 87H846M1094 87H1142V52H1170"/>
+</g>
+<use xlink:href="#layer" x="970" y="181" color="#f5b767"/>
+<use xlink:href="#layer" x="970" y="134" color="#92aaff"/>
+<use xlink:href="#layer" x="970" y="87" color="#70ebd2"/>
+</svg>
