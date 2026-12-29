@@ -2,15 +2,13 @@
 
 # 企业 AI 应用开发 · Applied AI Engineering
 
-我从电商运营场景出发，研究如何让 AI 完成可审核的任务。业务人员定义目标和验收规则，工程实现负责执行、留痕和失败恢复。
+我关注企业怎样把 AI 接入日常工作。业务团队定义要达成的目标、必须核对的依据和验收标准。工程团队把这些要求落实到工具调用、人工审批和可追溯的执行记录中。
 
-## 主项目 · 新品上架审核台
+## [主项目 · 通用企业 AI 任务执行框架](https://github.com/llixinhao3-source/enterprise-ai-agent)
 
-[![五款模拟商品的审核结果](https://raw.githubusercontent.com/llixinhao3-source/enterprise-ai-agent/main/launch/scorecard.svg)](https://github.com/llixinhao3-source/enterprise-ai-agent)
+换一个部门，哪些代码可以复用？我把业务规则和工具实现放在独立目录，让不同场景共用任务规划、复核、审批和执行记录。通过 REST 或 MCP 提交请求，审批后才执行已注册的动作。
 
-**如果商品资料互相矛盾，AI 还应该生成标题吗？** 我把五款模拟商品接入检索、图像校正和审批流程。试试 OR-102，看看系统为什么在调用图片模型前就停下。
-
-[项目与运行说明](https://github.com/llixinhao3-source/enterprise-ai-agent) · [交互回放，另存为 HTML](https://raw.githubusercontent.com/llixinhao3-source/enterprise-ai-agent/main/launch/demo.html) · [逐件记录](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/launch/replay.json) · [并发与权限测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/launch/checks.py)
+[框架与快速启动](https://github.com/llixinhao3-source/enterprise-ai-agent) · [业务配置](https://github.com/llixinhao3-source/enterprise-ai-agent/tree/main/business) · [跨场景测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_scenarios.py)
 
 ## 三个可复现的工程案例
 
@@ -19,6 +17,8 @@
 | [报修与运营纪要能共用一套审批吗？](https://github.com/llixinhao3-source/enterprise-ai-agent) | 配置分离 · MCP · 独立进程 · FastAPI | [跨入口审批和重复提交测试](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/test_handoff.py) |
 | [相似的资料能直接作为答案吗？](https://github.com/llixinhao3-source/enterprise-rag-eval) | BGE · SQLite 向量检索 · BM25 · 拒答策略 | [新题实测，含误拒样例](https://github.com/llixinhao3-source/enterprise-rag-eval/blob/main/holdout-results.json) |
 | [校正偏色后，商品边缘是否改善？](https://github.com/llixinhao3-source/jewelry-ai-retouch) | 微型条件扩散 · LoRA · ComfyUI | [合成图训练对照](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/diffusion-results.json) · [服务验证](https://github.com/llixinhao3-source/jewelry-ai-retouch/blob/main/service-results.json) |
+
+[行业案例 · 商品上架](https://github.com/llixinhao3-source/enterprise-ai-agent/tree/main/launch) 展示检索、图像处理与版本审批如何协作。
 
 以上项目使用公开或模拟数据，复现步骤见各仓库 README。实验结果只描述列出的测试条件。
 
