@@ -12,6 +12,14 @@
 | **多模态与 AIGC** | [视觉模型训练与评测](https://github.com/llixinhao3-source/jewelry-ai-retouch) · [视频工作台](https://github.com/llixinhao3-source/ai-video-studio) · [语音讲解台](https://github.com/llixinhao3-source/ai-live-commerce) |
 | **产品与解决方案** | [业务流程设计案例](https://github.com/llixinhao3-source/llixinhao3-source/blob/main/CASE-STUDY.md) · [业务应用生成器](https://github.com/llixinhao3-source/ai-software-builder) |
 
+## 代表项目 · 同一张挂钟图，换个行业怎么用？
+
+在课堂上，它用来教学生认时间。在仓库里，它提醒员工交班前核对时间。两者共用检索、图片质检和视频生成代码。项目配置决定引用哪份手册、哪些需求不能处理、什么时候需要主管复核。
+
+[体验零售流程回放](https://htmlpreview.github.io/?https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/public-demo/studio.html) · [看仓储送审界面](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/experiments/preview11/review.png) · [本机运行与行业配置](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/PROJECT.md) · [English](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/README.en.md)
+
+我还测试了渲染完成后进程突然退出会怎样。一次本机实验中，12 个排队任务和 1 个中断任务各留下 1 条交付记录。中断任务重做了渲染，约 150 秒后恢复。[查看实验数据](https://github.com/llixinhao3-source/enterprise-ai-agent/blob/main/experiments/preview11/recovery.json)
+
 ## 01　应用开发 · Agent 与知识检索
 
 **同一张审批单，两个员工同时点了批准，会执行几次？**  
